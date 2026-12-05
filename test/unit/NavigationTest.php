@@ -44,7 +44,9 @@ final class NavigationTest extends TestCase
         $router = $this->createStub(RouterInterface::class);
         $router->method('generateUri')->willReturn('/docs/v2');
 
-        $helper = new Navigation(routeCollector: $collector);
+        $helper = new Navigation(
+            routeCollector: $collector,
+        );
         $helper->setRouter($router);
 
         $this->assertSame('/docs/v2', $helper('site')->getItems()[0]->getHref());
@@ -62,6 +64,11 @@ final class NavigationTest extends TestCase
         $collector = $this->createStub(RouteCollectorInterface::class);
         $collector->method('getRoutes')->willReturn([$route]);
 
-        $this->assertSame('/docs/v2', new Navigation(routeCollector: $collector)('site')->getItems()[0]->getHref());
+        $this->assertSame(
+            '/docs/v2',
+            new Navigation(
+                routeCollector: $collector,
+            )('site')->getItems()[0]->getHref(),
+        );
     }
 }
